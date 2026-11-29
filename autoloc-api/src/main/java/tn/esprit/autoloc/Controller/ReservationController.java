@@ -8,6 +8,8 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 
 import java.util.List;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @Tag(name = "Réservations", description = "Gestion des réservations")
@@ -45,5 +47,17 @@ public class ReservationController {
     @DeleteMapping("/supprimerReservation/{idReservation}")
     public void supprimerReservation(@PathVariable Long idReservation) {
         reservationService.supprimerReservation(idReservation);
+    }
+
+    @Operation(summary = "Début après une date", description = "Afficher les réservations dont la date de début est postérieure à une date")
+    @GetMapping("/afficherReservationDebutApres/{date}")
+    public List<Reservation> afficherReservationDebutApres(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.retournerReservationDebutApres(date);
+    }
+
+    @Operation(summary = "Fin avant une date", description = "Afficher les réservations dont la date de fin est antérieure à une date")
+    @GetMapping("/afficherReservationFinAvant/{date}")
+    public List<Reservation> afficherReservationFinAvant(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.retournerReservationFinAvant(date);
     }
 }

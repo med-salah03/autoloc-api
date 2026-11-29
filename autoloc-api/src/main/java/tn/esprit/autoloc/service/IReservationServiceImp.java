@@ -6,6 +6,7 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
 
 import java.util.List;
+import java.time.LocalDate;
 @Service
 @AllArgsConstructor
 public class IReservationServiceImp implements IReservationService {
@@ -35,5 +36,15 @@ public class IReservationServiceImp implements IReservationService {
     public void supprimerReservation(long id) {
         reservationRepository.deleteById(id);
 
+    }
+
+    @Override
+    public List<Reservation> retournerReservationDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> retournerReservationFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

@@ -6,6 +6,7 @@ import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.repository.MaintenanceRepository;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @Service
 @AllArgsConstructor
@@ -35,5 +36,10 @@ public class IMaintenanceServiceImp implements IMaintenanceService{
     public void supprimerMaintenance(long id) {
         maintenanceRepository.deleteById(id);
 
+    }
+
+    @Override
+    public List<Maintenance> retournerMaintenanceFinEntre(LocalDate date1, LocalDate date2) {
+        return maintenanceRepository.findByDateFinBetween(date1, date2);
     }
 }

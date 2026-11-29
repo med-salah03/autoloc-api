@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import tn.esprit.autoloc.domain.Reservation;
 
 import java.util.List;
+import java.time.LocalDate;
 
 public interface IReservationService {
 
@@ -15,4 +16,8 @@ public interface IReservationService {
     Reservation afficherReservationById(long id);
 
     void supprimerReservation(long id);
+
+    List<Reservation> retournerReservationDebutApres(LocalDate date);
+
+    List<Reservation> retournerReservationFinAvant(LocalDate date);
 }
