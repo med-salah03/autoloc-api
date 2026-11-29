@@ -6,20 +6,24 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
+@Table(name = "equipement")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Equipement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idEquipement;
+    private Long idEquipement;
 
-    String libelle;
+    @Column(nullable = false, length = 100)
+    private String libelle;
 
-    @ManyToOne
-    @JoinColumn(name = "id_vehicule")
-    Vehicule vehicule;
+    @ManyToMany(mappedBy = "equipement")
+    List<Vehicule> vehicule = new ArrayList<>();
 }

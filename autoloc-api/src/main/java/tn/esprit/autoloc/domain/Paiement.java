@@ -8,24 +8,31 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+
 @Entity
+@Table(name = "paiement")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Paiement {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idPaiement;
+    private Long idPaiement;
 
-    BigDecimal montant;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal montant;
 
-    LocalDate datePaiement;
+    @Column(nullable = false)
+    private LocalDate datePaiement;
 
     @Enumerated(EnumType.STRING)
-    ModePaiement modePaiement;
+    @Column(nullable = false, length = 20)
+    private ModePaiement modePaiement;
 
-    @ManyToOne
-    @JoinColumn(name = "id_contrat")
-    Contrat contrat;
+    @ManyToOne (fetch = FetchType.LAZY)
+    Contrat contrat ;
+
+
 }

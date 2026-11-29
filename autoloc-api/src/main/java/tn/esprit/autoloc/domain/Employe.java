@@ -7,24 +7,27 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
+@Table(name = "employe")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Employe {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idEmploye;
+    private Long idEmploye;
 
-    String nom;
+    @Column(nullable = false, length = 50)
+    private String nom;
 
-    String prenom;
+    @Column(nullable = false, length = 50)
+    private String prenom;
 
     @Enumerated(EnumType.STRING)
-    RoleEmploye role;
+    @Column(nullable = false, length = 20)
+    private RoleEmploye role;
 
-    @ManyToOne
-    @JoinColumn(name = "id_agence")
+    @ManyToOne (fetch = FetchType.LAZY)
     Agence agence;
 }

@@ -9,23 +9,25 @@ import lombok.Setter;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "maintenance")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Maintenance {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idMaintenance;
+    private Long idMaintenance;
 
-    LocalDate dateDebut;
+    @Column(nullable = false)
+    private LocalDate dateDebut;
 
-    LocalDate dateFin;
+    private LocalDate dateFin;
 
-    String description;
+    @Column(nullable = false, length = 255)
+    private String description;
 
-    @ManyToOne
-    @JoinColumn(name = "id_vehicule")
+    @ManyToOne (cascade = CascadeType.PERSIST)
     Vehicule vehicule;
 }

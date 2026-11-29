@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,27 +12,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "contrat")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Contrat {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idContrat;
+    private Long idContrat;
 
-    LocalDate dateSignature;
+    @Column(nullable = false)
+    private LocalDate dateSignature;
 
-    BigDecimal montantTotal;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal montantTotal;
 
-    boolean valide;
+    @Column(nullable = false)
+    private boolean valide;
 
-    @OneToOne
-    @JoinColumn(name = "id_reservation")
-    Reservation reservation;
+    @OneToOne (mappedBy = "contrat")
+    Reservation reservation ;
 
-    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
-    @JsonIgnore
+    @OneToMany (mappedBy = "contrat" , cascade = CascadeType.ALL)
     List<Paiement> paiements = new ArrayList<>();
+
 }

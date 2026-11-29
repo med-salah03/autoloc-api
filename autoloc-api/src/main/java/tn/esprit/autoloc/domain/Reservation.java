@@ -7,33 +7,38 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
+@Table(name = "reservation")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Reservation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idReservation;
+    private Long idReservation;
 
-    LocalDate dateDebut;
+    @Column(nullable = false)
+    private LocalDate dateDebut;
 
-    LocalDate dateFin;
+    @Column(nullable = false)
+    private LocalDate dateFin;
 
     @Enumerated(EnumType.STRING)
-    StatutReservation statut;
+    @Column(nullable = false, length = 20)
+    private StatutReservation statut;
+
+    @OneToOne
+    Contrat contrat ;
 
     @ManyToOne
-    @JoinColumn(name = "id_vehicule")
-    Vehicule vehicule;
-
-    @ManyToOne
-    @JoinColumn(name = "id_client")
     Client client;
 
-    @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL)
-    Contrat contrat;
+    @ManyToOne
+    Vehicule vehicule;
+
 }

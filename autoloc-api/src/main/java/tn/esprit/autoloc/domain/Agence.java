@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,29 +10,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "agence")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Agence {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idAgence;
+    private Long idAgence;
 
-    String nom;
+    @Column(nullable = false, length = 100)
+    private String nom;
 
-    String ville;
+    @Column(nullable = false, length = 50)
+    private String ville;
 
-    String adresse;
+    @Column(nullable = false, length = 150)
+    private String adresse;
 
-    String telephone;
+    @Column(nullable = false, length = 20)
+    private String telephone;
 
-    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
-    @JsonIgnore
-    List<Employe> employes = new ArrayList<>();
-
-    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
-    @JsonIgnore
+    @OneToMany (mappedBy = "agence" , fetch = FetchType.LAZY)
     List<Vehicule> vehicules = new ArrayList<>();
+
+    @OneToMany (mappedBy = "agence" , fetch = FetchType.LAZY)
+    List<Employe> employees = new ArrayList<>();
 }

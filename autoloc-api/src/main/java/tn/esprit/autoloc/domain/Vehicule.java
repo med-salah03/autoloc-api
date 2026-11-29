@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,43 +11,44 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "vehicule")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Vehicule {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idVehicule;
+    private Long idVehicule;
 
-    String immatriculation;
+    @Column(nullable = false, unique = true, length = 20)
+    private String immatriculation;
 
-    String marque;
+    @Column(nullable = false, length = 50)
+    private String marque;
 
-    String modele;
-
-    @Enumerated(EnumType.STRING)
-    CategorieVehicule categorie;
-
-    BigDecimal tarifJournalier;
+    @Column(nullable = false, length = 50)
+    private String modele;
 
     @Enumerated(EnumType.STRING)
-    StatutVehicule statut;
+    @Column(nullable = false, length = 20)
+    private CategorieVehicule categorie;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal tarifJournalier;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private StatutVehicule statut;
+
+    @ManyToMany (fetch = FetchType.LAZY)
+    List<Equipement> equipement = new ArrayList<>();
 
     @ManyToOne
-    @JoinColumn(name = "id_agence")
     Agence agence;
 
-    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
-    @JsonIgnore
-    List<Maintenance> maintenances = new ArrayList<>();
-
-    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
-    @JsonIgnore
-    List<Equipement> equipements = new ArrayList<>();
-
-    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
-    @JsonIgnore
+    @OneToMany (mappedBy = "vehicule")
     List<Reservation> reservations = new ArrayList<>();
+
 }
