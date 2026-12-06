@@ -82,4 +82,10 @@ public class        IAgenceServiceImp implements IAgenceService{
     public List<Agence> retournerAgenceNomSeTerminePar(String nom) {
         return agenceRepository.findByNomEndingWith(nom);
     }
+
+    // JPQL 3
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }
 }

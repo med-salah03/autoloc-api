@@ -66,4 +66,11 @@ public class AgenceController {
     public List<Agence> afficherAgenceNomFinit(@PathVariable String nom) {
         return agenceService.retournerAgenceNomSeTerminePar(nom);
     }
+
+    // JPQL 3
+    @Operation(summary = "Nombre de véhicules par agence (JPQL)", description = "Compter le nombre de véhicules de chaque agence : [idAgence, nom, nombre]")
+    @GetMapping("/countVehiculesByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
+    }
 }

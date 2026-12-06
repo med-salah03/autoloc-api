@@ -48,6 +48,10 @@ public class ClientController {
         return clientService.modifierClient(client);
     }
 
-
+    // JPQL 4
+    @Operation(summary = "Nombre de réservations par client (JPQL)", description = "Compter le nombre de réservations de chaque client : [idClient, nom, prenom, nombre]")
+    @GetMapping("/countReservationsByClient")
+    public List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
+    }
 }
-

@@ -139,4 +139,11 @@ public class VehiculeController {
     public List<Vehicule> afficherVehiculeTarifDecroissant() {
         return vehiculeService.retournerVehiculeTarifDecroissant();
     }
+
+    // JPQL 1
+    @Operation(summary = "Véhicules d'une agence (JPQL)", description = "Afficher les véhicules appartenant à une agence donnée")
+    @GetMapping("/getVehiculesByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
 }

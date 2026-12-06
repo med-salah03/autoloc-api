@@ -60,4 +60,11 @@ public class ReservationController {
     public List<Reservation> afficherReservationFinAvant(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationService.retournerReservationFinAvant(date);
     }
+
+    // JPQL 2
+    @Operation(summary = "Réservations d'un client (JPQL)", description = "Afficher les réservations effectuées par un client")
+    @GetMapping("/getReservationsByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
 }

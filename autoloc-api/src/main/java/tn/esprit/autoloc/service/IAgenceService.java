@@ -21,4 +21,7 @@ public interface IAgenceService {
     List<Agence> retournerAgenceParVille(String ville);
 
     List<Agence> retournerAgenceNomSeTerminePar(String nom);
+
+    // JPQL 3
+    List<Object[]> countVehiculesByAgence();
 }

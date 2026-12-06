@@ -15,4 +15,7 @@ public interface IClientService {
     Client afficherClientById(Long id);
 
     void supprimerClient(Long id);
+
+    // JPQL 4
+    List<Object[]> countReservationsByClient();
 }

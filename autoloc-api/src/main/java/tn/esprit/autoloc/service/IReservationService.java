@@ -20,4 +20,7 @@ public interface IReservationService {
     List<Reservation> retournerReservationDebutApres(LocalDate date);
 
     List<Reservation> retournerReservationFinAvant(LocalDate date);
+
+    // JPQL 2
+    List<Reservation> getReservationsByClient(Long idClient);
 }

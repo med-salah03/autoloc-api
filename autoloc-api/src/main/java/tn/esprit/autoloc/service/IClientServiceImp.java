@@ -37,4 +37,10 @@ public class IClientServiceImp implements IClientService{
         clientRepository.deleteById(id);
 
     }
+
+    // JPQL 4
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }
 }

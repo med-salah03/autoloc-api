@@ -1,5 +1,9 @@
 package tn.esprit.autoloc.repository;
 
+import org.springframework.data.repository.query.Param;
+
+import org.springframework.data.jpa.repository.Query;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import tn.esprit.autoloc.domain.Vehicule;
 
@@ -36,4 +40,8 @@ public interface VehiculeRepository extends JpaRepository<Vehicule,Long> {
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
     // 18
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    // JPQL 1 : véhicules appartenant à une agence donnée
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

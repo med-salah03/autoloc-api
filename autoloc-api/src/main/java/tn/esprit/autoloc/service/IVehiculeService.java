@@ -48,4 +48,7 @@ public interface IVehiculeService {
     List<Vehicule> retournerVehiculeDisponiblesTarifCroissant();
 
     List<Vehicule> retournerVehiculeTarifDecroissant();
+
+    // JPQL 1
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 }

@@ -147,4 +147,10 @@ public class IVehiculeServiceImp implements IVehiculeService {
     public List<Vehicule> retournerVehiculeTarifDecroissant() {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
+
+    // JPQL 1
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
 }
